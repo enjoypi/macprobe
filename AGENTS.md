@@ -17,7 +17,7 @@
 15. 测试与业务代码分文件
 16. 不自行新建 git branch 或 worktree
 17. 多轮改动合并为一个 git commit；commit message 单行、少于 64 个 UTF-8 字符、不含 Co-Authored-By 或 Claude 签名，格式 [TASK-ID ]type: 业务描述，type ∈ build/chore/ci/docs/feat/fix/perf/refactor/revert/style/test，TASK-ID 由用户提供或取自最近 git log，没有则留空
-18. 可复用的规则、原则、坑写进对应领域的 CLAUDE.md（与既有规则去重合并，单个 CLAUDE.md 少于 256 行），不记入 TODO.md 或 MEMORY.md；一次性规则丢弃
+18. 可复用的规则、原则、坑写进对应领域的 AGENTS.md（与既有规则去重合并，单个 AGENTS.md 少于 256 行），不记入 TODO.md 或 MEMORY.md；一次性规则丢弃
 19. TODO.md 是任务清单，任务完成即删除
 20. Plan 用 subagent 从至少 3 个角度（含 1 个批判角度）推敲
 21. Plan 定稿后把 ~/.claude/plans/<name>.md 移到当前项目目录，无需确认（不受第 22 条限制）
@@ -25,7 +25,7 @@
 
 ## 文档分工
 
-- CLAUDE.md 给 AI：规则、约定、坑。跨目录或影响非 src 文件的写根文件，仅代码适用的写 src/CLAUDE.md（子目录 CLAUDE.md 仅在读取该目录文件时加载）
+- AGENTS.md 给 AI：规则、约定、坑。跨目录或影响非 src 文件的写根文件，仅代码适用的写 src/AGENTS.md（子目录 AGENTS.md 仅在读取该目录文件时加载）
 - docs/ 给人：业务需求，不写技术细节
 - README.md 给用户：仅使用方法
 - 改动影响需求或用法时，同步更新 docs/ 或 README.md
@@ -40,7 +40,7 @@
 
 ## 目录地图
 
-- `src/`：业务代码与单元测试，规则见 src/CLAUDE.md
+- `src/`：业务代码与单元测试，规则见 src/AGENTS.md
 - `config/default.yaml`：全部常量、文案、路径、errno、退出码；经 `include_str!` 编译期嵌入，修改后需重新编译；增删字段须同步 `src/config.rs`
 - `tests/cli_test.rs`：真实二进制的集成测试；只断言 feature 序列、debug action 序列、日志级别、退出码范围，不断言授权结果
 - `scripts/coverage.ts`：覆盖率门禁；排除 `_test.rs` 与 `tests/`，先校验 branch 再校验 region；cargo-llvm-cov 没有 branch 阈值参数，故由脚本解析 JSON 判定
